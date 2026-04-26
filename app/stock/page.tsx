@@ -47,7 +47,6 @@ function StockInner() {
   const [isbn, setIsbn] = useState("9784834000825");
   const [state, setState] = useState<RunState>("idle");
   const [error, setError] = useState<string | null>(null);
-  const [session, setSession] = useState<string | null>(null);
   const [books, setBooks] = useState<CheckResponse["books"] | null>(null);
   const [pollCount, setPollCount] = useState(0);
 
@@ -73,7 +72,6 @@ function StockInner() {
     }
     setState("polling");
     setBooks(null);
-    setSession(null);
     setPollCount(0);
     try {
       const params = new URLSearchParams({
@@ -90,7 +88,6 @@ function StockInner() {
         return;
       }
       setBooks(data.books);
-      setSession(data.session);
       if (data.continue === 0) {
         setState("done");
       } else {

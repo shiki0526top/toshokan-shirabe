@@ -58,7 +58,7 @@ export default function Home() {
         return;
       }
       setResults(data);
-    } catch (err) {
+    } catch {
       setError("通信エラーが発生しました。時間をおいて再度お試しください。");
     } finally {
       setLoading(false);
