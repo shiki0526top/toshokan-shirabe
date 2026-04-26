@@ -18,7 +18,7 @@ export async function GET(req: NextRequest) {
   let appkey: string;
   try {
     appkey = getAppKey();
-  } catch (e) {
+  } catch {
     return NextResponse.json(
       { error: "サーバー側で API キーが設定されていません。" },
       { status: 500 }
@@ -69,11 +69,11 @@ export async function GET(req: NextRequest) {
     try {
       data = JSON.parse(text);
     } catch {
-      const stripped = text.replace(/^callback\((.*)\);?$/s, "$1");
+      const stripped = text.replace(/^callback\(([\s\S]*)\);?$/, "$1");
       data = JSON.parse(stripped);
     }
     return NextResponse.json(data);
-  } catch (e) {
+  } catch {
     return NextResponse.json(
       { error: "Calil API への接続に失敗しました。" },
       { status: 502 }
