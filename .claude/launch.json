@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "toshokan-shirabe",
+      "runtimeExecutable": "/Users/shimadaissei/.local/node/bin/npm",
+      "runtimeArgs": ["run", "dev", "--", "-p", "5176"],
+      "port": 5176
+    }
+  ]
+}
